@@ -10,13 +10,19 @@
   body { font-family: Arial, sans-serif; background: #10131a; color: #ffffff; margin: 0; padding: 24px; text-align: center; }
   h1 { font-size: 28px; }
   #senha { background: #1c2230; border: 2px solid #00e5ff; border-radius: 12px; padding: 18px; font-size: 20px; word-break: break-all; min-height: 28px; margin: 24px 0; }
-  button { background: #00e5ff; color: #10131a; border: 0; border-radius: 12px; padding: 16px 22px; font-size: 18px; font-weight: bold; margin: 6px; }
-  p { color: #c9d1e0; }
+  button, select { background: #00e5ff; color: #10131a; border: 0; border-radius: 12px; padding: 16px 22px; font-size: 18px; font-weight: bold; margin: 6px; }
+  p, label { color: #c9d1e0; font-size: 18px; }
 </style>
 </head>
 <body>
   <h1>Gerador de Senhas</h1>
-  <p>Toque no botão para criar uma senha forte.</p>
+  <p>Escolha o tamanho e toque no botão.</p>
+  <label for="tamanho">Tamanho:</label>
+  <select id="tamanho">
+    <option value="12">12 caracteres</option>
+    <option value="16" selected>16 caracteres</option>
+    <option value="20">20 caracteres</option>
+  </select>
   <div id="senha">Sua senha aparece aqui</div>
   <button onclick="gerar()">Gerar senha</button>
   <button onclick="copiar()">Copiar</button>
@@ -24,10 +30,11 @@
 <script>
 function gerar() {
   const letras = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%&*";
-  const numeros = new Uint32Array(16);
+  const tamanho = Number(document.getElementById("tamanho").value);
+  const numeros = new Uint32Array(tamanho);
   crypto.getRandomValues(numeros);
   let senha = "";
-  for (let i = 0; i < 16; i++) {
+  for (let i = 0; i < tamanho; i++) {
     senha += letras[numeros[i] % letras.length];
   }
   document.getElementById("senha").textContent = senha;
